@@ -146,3 +146,7 @@ Batch 04 passed CI. Local read-only FastAPI endpoints, evidence explorer, source
 ## Execution update — batch 06
 
 Batch 05 passed CI. Public commit-pinned Python ingestion, blob verification, bounded static analysis and dashboard submission added. Mocked GitHub tests pending CI; live ingestion, browser testing and sandbox remain unverified.
+
+## Execution update — batch 07
+
+Batch 06 passed CI. Branch resolution, candidate dependency edges and oracle-required boundary proposals integrated. Latest CI pending. No AI or sandbox claims.
