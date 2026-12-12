@@ -1,0 +1,26 @@
+{
+  "oracle": {
+    "symbol": "f",
+    "source": "Return 1 at and above 10, otherwise 0.",
+    "cases": [
+      {
+        "input": 9,
+        "expected": 0
+      },
+      {
+        "input": 11,
+        "expected": 1
+      },
+      {
+        "input": 10,
+        "expected": 1
+      }
+    ]
+  },
+  "reference": "def f(x): return int(x >= 10)\n",
+  "defective": "def f(x): return int(x > 10)\n",
+  "baseline_indices": [
+    0,
+    1
+  ]
+}
