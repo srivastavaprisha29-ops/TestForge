@@ -150,3 +150,7 @@ Batch 05 passed CI. Public commit-pinned Python ingestion, blob verification, bo
 ## Execution update — batch 07
 
 Batch 06 passed CI. Branch resolution, candidate dependency edges and oracle-required boundary proposals integrated. Latest CI pending. No AI or sandbox claims.
+
+## Execution update — batch 08
+
+Batch 07 passed CI. Trusted-fixture Docker runner, resource restrictions and CI smoke test added. Hostile execution remains disabled; lifecycle cleanup, stronger isolation and image digest pinning pending. Latest CI pending.
