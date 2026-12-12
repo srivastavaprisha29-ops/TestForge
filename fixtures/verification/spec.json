@@ -1,0 +1,18 @@
+{
+  "symbol": "discount",
+  "source": "Fixture contract: orders of at least ten units receive twenty percent discount; smaller orders receive zero.",
+  "cases": [
+    {
+      "input": 9,
+      "expected": 0
+    },
+    {
+      "input": 10,
+      "expected": 20
+    },
+    {
+      "input": 11,
+      "expected": 20
+    }
+  ]
+}
