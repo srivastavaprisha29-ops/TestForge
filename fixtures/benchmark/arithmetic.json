@@ -1,0 +1,26 @@
+{
+  "oracle": {
+    "symbol": "f",
+    "source": "Return square of integer input.",
+    "cases": [
+      {
+        "input": 0,
+        "expected": 0
+      },
+      {
+        "input": 2,
+        "expected": 4
+      },
+      {
+        "input": 3,
+        "expected": 9
+      }
+    ]
+  },
+  "reference": "def f(x): return x*x\n",
+  "defective": "def f(x): return x+x\n",
+  "baseline_indices": [
+    0,
+    1
+  ]
+}
