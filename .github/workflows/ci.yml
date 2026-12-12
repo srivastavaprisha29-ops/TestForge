@@ -10,6 +10,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install pytest==8.3.5
+      - run: python -m pip install pytest==8.3.5 coverage==7.6.12
       - run: python -m pytest -q
       - run: python -m testforge.demo
+
+      - run: python -m testforge.coverage_demo
