@@ -1,0 +1,40 @@
+"""Local-only API. No arbitrary repository execution or remote ingestion."""
+import re
+from pathlib import Path
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+from testforge.analysis import analyze
+from testforge.inventory import inventory
+from testforge.evidence import load
+
+ROOT = Path(__file__).resolve().parents[1]
+def create_app(evidence_dir: Path | None = None) -> FastAPI:
+    directory = evidence_dir if evidence_dir is not None else ROOT / "evidence"
+    app = FastAPI(title="TestForge", version="0.1.0")
+    @app.get("/api/health")
+    def health():
+        return {"status":"ok","scope":"local trusted fixtures","external_execution":False}
+    @app.get("/api/inventory")
+    def inspect_fixture():
+        root = ROOT / "fixtures" / "boundary"
+        return {"inventory":inventory(root),"analysis":analyze(root)}
+    @app.get("/api/evidence")
+    def evidence_list():
+        return {"reports":[p.stem for p in sorted(directory.glob("*.json")) if re.fullmatch(r"[a-f0-9]{64}",p.stem) and not p.is_symlink()]}
+    @app.get("/api/evidence/{sha}")
+    def evidence_get(sha: str):
+        if not re.fullmatch(r"[a-f0-9]{64}",sha):
+            raise HTTPException(400,"Invalid evidence ID")
+        path = directory / (sha + ".json")
+        if path.is_symlink() or not path.is_file():
+            raise HTTPException(404,"Evidence not found")
+        try:
+            return load(path)
+        except (ValueError,OSError):
+            raise HTTPException(409,"Evidence integrity check failed")
+    @app.get("/",response_class=HTMLResponse)
+    def dashboard():
+        return (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    return app
+
+app = create_app()
