@@ -142,3 +142,7 @@ Batch 03 passed CI. Three curated defect fixtures, baseline comparison, content-
 ## Execution update — batch 05
 
 Batch 04 passed CI. Local read-only FastAPI endpoints, evidence explorer, source inventory UI and API tests added. Plain HTML is interim; remote ingestion, browser verification, auth and hardened execution remain pending. Latest CI pending.
+
+## Execution update — batch 06
+
+Batch 05 passed CI. Public commit-pinned Python ingestion, blob verification, bounded static analysis and dashboard submission added. Mocked GitHub tests pending CI; live ingestion, browser testing and sandbox remain unverified.
