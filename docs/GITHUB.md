@@ -1,0 +1,3 @@
+# Public repository analysis
+
+POST /api/github with JSON owner, repo and full lowercase 40-character commit SHA. The local server requests only api.github.com, reads the pinned commit tree and regular Python blobs, checks Git blob hashes and size limits, and performs static analysis. No target code is executed. Limits: 100 Python files, 2 MB decoded source, 8 MB per HTTP response. Truncated trees fail closed. No private repository credentials, branch resolution or public hosting. Network requests are synchronous and unauthenticated; GitHub rate limits apply. Mocked integration tests do not establish live GitHub availability.
