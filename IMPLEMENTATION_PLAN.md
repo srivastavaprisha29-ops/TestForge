@@ -138,3 +138,7 @@ Initial inventory, defect demo, coverage and boundary analysis passed CI. Differ
 ## Execution update — batch 04
 
 Batch 03 passed CI. Three curated defect fixtures, baseline comparison, content-addressed evidence and corruption checks added. Latest CI pending. No equal-budget or held-out claims; sandbox and API pending.
+
+## Execution update — batch 05
+
+Batch 04 passed CI. Local read-only FastAPI endpoints, evidence explorer, source inventory UI and API tests added. Plain HTML is interim; remote ingestion, browser verification, auth and hardened execution remain pending. Latest CI pending.
