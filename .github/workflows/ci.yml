@@ -28,3 +28,6 @@ jobs:
         with:
           name: benchmark-evidence
           path: evidence/*.json
+
+      - run: docker build -t testforge-fixture:local sandbox
+      - run: python -m testforge.isolation
