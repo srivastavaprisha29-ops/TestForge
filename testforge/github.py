@@ -6,6 +6,8 @@ import re
 import tempfile
 from pathlib import Path, PurePosixPath
 import httpx
+from urllib.parse import quote
+from testforge.risk import assess_risk
 from testforge.inventory import inventory
 from testforge.analysis import analyze
 
@@ -14,8 +16,8 @@ MAX_BYTES = 2_000_000
 def snapshot(owner: str, repo: str, commit: str, transport=None) -> dict:
     if not all(re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}", x) for x in (owner,repo)):
         raise ValueError("Invalid repository")
-    if not re.fullmatch(r"[a-f0-9]{40}",commit):
-        raise ValueError("Full commit SHA required")
+    if not re.fullmatch(r"[A-Za-z0-9_./-]{1,100}",commit) or ".." in commit or commit.startswith("/"):
+        raise ValueError("Invalid commit or branch")
     with httpx.Client(base_url="https://api.github.com", transport=transport, timeout=10, follow_redirects=False, trust_env=False) as client:
         def get(path):
             with client.stream("GET",path,headers={"Accept":"application/vnd.github+json"}) as response:
@@ -27,6 +29,11 @@ def snapshot(owner: str, repo: str, commit: str, transport=None) -> dict:
                         raise ValueError("Response too large")
                 return json.loads(chunks)
         prefix=f"/repos/{owner}/{repo}/git"
+        requested_ref = commit
+        if not re.fullmatch(r"[a-f0-9]{40}",commit):
+            commit = get(f"/repos/{owner}/{repo}/commits/{quote(commit,safe='')}")["sha"]
+            if not re.fullmatch(r"[a-f0-9]{40}",commit):
+                raise ValueError("Invalid resolved commit")
         tree_sha=get(f"{prefix}/commits/{commit}")["tree"]["sha"]
         if not re.fullmatch(r"[a-f0-9]{40}",tree_sha):
             raise ValueError("Invalid tree")
@@ -58,4 +65,4 @@ def snapshot(owner: str, repo: str, commit: str, transport=None) -> dict:
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 with dest.open("xb") as f: f.write(data)
                 manifest.append({"file":str(p),"sha256":hashlib.sha256(data).hexdigest()})
-            return {"repository":f"{owner}/{repo}","commit":commit,"manifest":manifest,"inventory":inventory(root),"analysis":analyze(root),"external_execution":False}
+            return {"repository":f"{owner}/{repo}","commit":commit,"requested_ref":requested_ref,"risk":assess_risk(analyze(root)),"manifest":manifest,"inventory":inventory(root),"analysis":analyze(root),"external_execution":False}
