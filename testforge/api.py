@@ -1,5 +1,13 @@
-"""Local-only API. No arbitrary repository execution or remote ingestion."""
+"""Local-only API. No arbitrary repository execution."""
 import re
+import httpx
+from pydantic import BaseModel, Field
+from testforge.github import snapshot
+
+class GitHubRequest(BaseModel):
+    owner: str = Field(max_length=100)
+    repo: str = Field(max_length=100)
+    commit: str = Field(max_length=40)
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -18,6 +26,14 @@ def create_app(evidence_dir: Path | None = None) -> FastAPI:
     def inspect_fixture():
         root = ROOT / "fixtures" / "boundary"
         return {"inventory":inventory(root),"analysis":analyze(root)}
+    @app.post("/api/github")
+    def github(request: GitHubRequest):
+        try:
+            return snapshot(request.owner, request.repo, request.commit)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        except (httpx.HTTPError, KeyError, TypeError, OSError) as exc:
+            raise HTTPException(502, "GitHub snapshot unavailable") from exc
     @app.get("/api/evidence")
     def evidence_list():
         return {"reports":[p.stem for p in sorted(directory.glob("*.json")) if re.fullmatch(r"[a-f0-9]{64}",p.stem) and not p.is_symlink()]}
