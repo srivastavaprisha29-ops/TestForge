@@ -130,3 +130,7 @@ A milestone is not complete until code exists, tests run, CI passes, and outputs
 ## First vertical slice (priority)
 
 Seed a Python fixture with a deterministic boundary defect; inventory source and existing pytest suite; measure coverage; identify the untested branch; propose a grounded regression test; execute in a constrained local runner; verify the failing assertion against the fixture specification; export a reproduction report and artifacts. This working slice precedes expansion to more languages or decorative features.
+
+## Execution update — batch 03
+
+Initial inventory, defect demo, coverage and boundary analysis passed CI. Differential oracle verification, comparison mutations, JUnit evidence and CI artifact export added; latest CI pending. M0–M6 remain partial; external execution remains disabled.
