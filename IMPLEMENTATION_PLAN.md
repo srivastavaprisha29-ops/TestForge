@@ -134,3 +134,7 @@ Seed a Python fixture with a deterministic boundary defect; inventory source and
 ## Execution update — batch 03
 
 Initial inventory, defect demo, coverage and boundary analysis passed CI. Differential oracle verification, comparison mutations, JUnit evidence and CI artifact export added; latest CI pending. M0–M6 remain partial; external execution remains disabled.
+
+## Execution update — batch 04
+
+Batch 03 passed CI. Three curated defect fixtures, baseline comparison, content-addressed evidence and corruption checks added. Latest CI pending. No equal-budget or held-out claims; sandbox and API pending.
