@@ -1,0 +1,26 @@
+{
+  "oracle": {
+    "symbol": "f",
+    "source": "Return absolute magnitude.",
+    "cases": [
+      {
+        "input": 3,
+        "expected": 3
+      },
+      {
+        "input": 0,
+        "expected": 0
+      },
+      {
+        "input": -3,
+        "expected": 3
+      }
+    ]
+  },
+  "reference": "def f(x): return abs(x)\n",
+  "defective": "def f(x): return x\n",
+  "baseline_indices": [
+    0,
+    1
+  ]
+}
