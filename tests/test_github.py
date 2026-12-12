@@ -22,10 +22,19 @@ def test_snapshot():
     assert not report["external_execution"]
 
 def test_invalid():
-    with pytest.raises(ValueError): snapshot("owner","repo","main")
+    with pytest.raises(ValueError): snapshot("owner","repo","../main")
     with pytest.raises(ValueError): snapshot("../x","repo","a"*40)
 
 def test_truncated():
     def handler(request):
         return httpx.Response(200,json={"tree":{"sha":"b"*40}} if "/commits/" in request.url.path else {"truncated":True})
     with pytest.raises(ValueError,match="Truncated"): snapshot("owner","repo","a"*40,httpx.MockTransport(handler))
+
+
+def test_ref_resolution():
+    def handler(request):
+        if request.url.path.endswith("/commits/main"): return httpx.Response(200,json={"sha":"a"*40})
+        if request.url.path.endswith("/commits/"+"a"*40): return httpx.Response(200,json={"tree":{"sha":"b"*40}})
+        return httpx.Response(200,json={"truncated":False,"tree":[]})
+    result=snapshot("owner","repo","main",httpx.MockTransport(handler))
+    assert result["commit"]=="a"*40 and result["requested_ref"]=="main"
