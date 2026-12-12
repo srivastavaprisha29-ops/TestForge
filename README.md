@@ -4,7 +4,7 @@
 
 TestForge connects to a GitHub repository, maps code and test coverage, identifies risky or insufficiently tested behavior, proposes targeted tests, executes them in an isolated environment, and produces reproducible evidence of findings.
 
-> **Project status:** Planning / initial scaffold. The capabilities described below are planned, not implemented.
+> **Project status:** Initial trusted-fixture prototype. Static inventory and defect reproduction passed CI; coverage and boundary analysis added, pending CI. External execution is disabled.
 
 ## Why TestForge?
 
@@ -60,3 +60,5 @@ Deliver an end-to-end Python repository assessment on a deliberately flawed fixt
 - [ ] v1.0.0 release
 
 **Maintainer:** Prisha Srivastava
+
+See [assessment instructions](docs/ASSESSMENT.md) for the coverage demonstration.
