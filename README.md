@@ -64,3 +64,7 @@ Deliver an end-to-end Python repository assessment on a deliberately flawed fixt
 See [assessment instructions](docs/ASSESSMENT.md) for the coverage demonstration.
 
 See [verification instructions](docs/VERIFICATION.md).
+
+## Local dashboard
+
+See [local application instructions](docs/LOCAL_APP.md). Batch 04 benchmark passed CI; local API and dashboard added, pending CI.
