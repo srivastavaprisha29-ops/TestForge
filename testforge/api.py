@@ -7,7 +7,7 @@ from testforge.github import snapshot
 class GitHubRequest(BaseModel):
     owner: str = Field(max_length=100)
     repo: str = Field(max_length=100)
-    commit: str = Field(max_length=40)
+    commit: str = Field(max_length=100)
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
