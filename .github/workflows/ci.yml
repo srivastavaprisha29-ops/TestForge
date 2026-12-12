@@ -21,3 +21,10 @@ jobs:
         with:
           name: verification-evidence
           path: verification.json
+
+      - run: python -m testforge.benchmark > benchmark.json
+      - run: python -c "import json; from pathlib import Path; from testforge.evidence import save; print(save(json.loads(Path('benchmark.json').read_text()), Path('evidence')))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-evidence
+          path: evidence/*.json
