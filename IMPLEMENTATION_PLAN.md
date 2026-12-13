@@ -154,3 +154,7 @@ Batch 06 passed CI. Branch resolution, candidate dependency edges and oracle-req
 ## Execution update — batch 08
 
 Batch 07 passed CI. Trusted-fixture Docker runner, resource restrictions and CI smoke test added. Hostile execution remains disabled; lifecycle cleanup, stronger isolation and image digest pinning pending. Latest CI pending.
+
+## Execution update — batch 09
+
+Batch 08 passed CI. Named container cleanup and structured proposal validation against independent integer oracles added. No model provider connected; cleanup is best effort. Latest CI pending.
