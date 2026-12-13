@@ -10,3 +10,11 @@ def test_policy(tmp_path):
 def test_missing_runtime():
     with patch("testforge.isolation.subprocess.run",side_effect=FileNotFoundError):
         assert run_fixture()["status"]=="inconclusive"
+
+
+def test_timeout_cleanup():
+    import subprocess
+    with patch("testforge.isolation.subprocess.run",side_effect=[subprocess.TimeoutExpired("docker",45),subprocess.CompletedProcess([],0,"","")]) as run:
+        result=run_fixture()
+        assert result["cleanup_confirmed"] is True
+        assert run.call_args.args[0]==["docker","rm","-f",result["container"]]
