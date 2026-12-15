@@ -1,0 +1,3 @@
+# Optional AI proposals
+
+The Python function testforge.model.propose accepts a trusted local oracle and a user-approved description. Default mode is deterministic and uses known oracle inputs. Opt in with use_model=True and an OPENAI_API_KEY environment variable to request integer input suggestions from gpt-4o-mini. Only the description is transmitted, not the oracle or repository source; do not include confidential data in the description. API charges may apply. Invalid responses or unavailable credentials fall back to deterministic proposals. Expected outputs are exclusively from the supplied oracle. This is not exposed through the HTTP server. Provider tests are mocked; live credentials and model availability have not been verified. Never commit credentials.
