@@ -1,0 +1,3 @@
+# Equal assertion budget pilot
+
+Run python -m testforge.equal_budget. Each method selects exactly two unique inputs from the same independent oracle pool per fixture. Seeded random sampling is compared with a deterministic input diversity heuristic (minimum absolute magnitude followed by maximum minimum distance). Neither selector uses defective source or expected values. Reference passes and conclusive defective runs are required for paired eligibility. The report preserves selected inputs, tests, hashes and outcomes. This is a three-fixture curated pilot, not held-out evidence, and does not compare AI models. Equal assertions do not imply equal compute or token budgets. No superiority threshold is imposed on CI.
