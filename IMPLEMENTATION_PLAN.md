@@ -162,3 +162,7 @@ Batch 08 passed CI. Named container cleanup and structured proposal validation a
 ## Execution update — batch 10
 
 Batch 09 passed CI. Optional OpenAI proposal adapter, deterministic fallback and mocked provider tests added. No live credentials or external execution enabled. Latest CI pending.
+
+## Execution update — batch 11
+
+Batch 10 passed CI. Equal assertion budget pilot compares seeded random and diversity selection on curated trusted fixtures. AI comparison and held-out corpus pending. Latest CI pending.
