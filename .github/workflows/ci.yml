@@ -31,3 +31,9 @@ jobs:
 
       - run: docker build -t testforge-fixture:local sandbox
       - run: python -m testforge.isolation
+
+      - run: python -m testforge.equal_budget > equal-budget.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: equal-budget
+          path: equal-budget.json
