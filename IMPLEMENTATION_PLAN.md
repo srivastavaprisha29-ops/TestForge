@@ -158,3 +158,7 @@ Batch 07 passed CI. Trusted-fixture Docker runner, resource restrictions and CI 
 ## Execution update — batch 09
 
 Batch 08 passed CI. Named container cleanup and structured proposal validation against independent integer oracles added. No model provider connected; cleanup is best effort. Latest CI pending.
+
+## Execution update — batch 10
+
+Batch 09 passed CI. Optional OpenAI proposal adapter, deterministic fallback and mocked provider tests added. No live credentials or external execution enabled. Latest CI pending.
