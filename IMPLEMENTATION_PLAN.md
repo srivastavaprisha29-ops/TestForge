@@ -166,3 +166,7 @@ Batch 09 passed CI. Optional OpenAI proposal adapter, deterministic fallback and
 ## Execution update — batch 11
 
 Batch 10 passed CI. Equal assertion budget pilot compares seeded random and diversity selection on curated trusted fixtures. AI comparison and held-out corpus pending. Latest CI pending.
+
+## Execution update — batch 12
+
+Batch 11 passed CI. Static assessment now persists content-addressed evidence and exposes summary and evidence selection in dashboard. API workflow tests use mocked ingestion. Browser and live verification pending.
