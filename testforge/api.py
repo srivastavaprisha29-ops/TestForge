@@ -3,6 +3,7 @@ import re
 import httpx
 from pydantic import BaseModel, Field
 from testforge.github import snapshot
+from testforge.assessment import assess
 
 class GitHubRequest(BaseModel):
     owner: str = Field(max_length=100)
@@ -29,7 +30,7 @@ def create_app(evidence_dir: Path | None = None) -> FastAPI:
     @app.post("/api/github")
     def github(request: GitHubRequest):
         try:
-            return snapshot(request.owner, request.repo, request.commit)
+            return assess(request.owner, request.repo, request.commit, directory, fetch=snapshot)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
         except (httpx.HTTPError, KeyError, TypeError, OSError) as exc:
