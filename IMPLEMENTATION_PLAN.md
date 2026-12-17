@@ -170,3 +170,7 @@ Batch 10 passed CI. Equal assertion budget pilot compares seeded random and dive
 ## Execution update — batch 12
 
 Batch 11 passed CI. Static assessment now persists content-addressed evidence and exposes summary and evidence selection in dashboard. API workflow tests use mocked ingestion. Browser and live verification pending.
+
+## Execution update — batch 13
+
+Batch 12 passed CI. Added mobile Chromium acceptance with mocked GitHub ingestion and real local API; static PR report artifact on existing unprivileged pull_request CI. No PR comments or external execution service. Latest CI pending.
