@@ -37,3 +37,14 @@ jobs:
         with:
           name: equal-budget
           path: equal-budget.json
+
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q browser/test_dashboard.py
+      - if: github.event_name == 'pull_request'
+        run: python -m testforge.pr_report . > pr-assessment.json
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-static-assessment
+          path: pr-assessment.json
