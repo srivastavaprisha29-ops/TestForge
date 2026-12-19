@@ -8,6 +8,8 @@ from pathlib import Path
 from testforge.demo import ROOT, run_demo
 from testforge.analysis import analyze, coverage_gaps
 from testforge.boundaries import boundary_inputs
+from testforge.inventory import inventory
+from testforge.function_coverage import map_functions
 
 def assess() -> dict:
     with tempfile.TemporaryDirectory() as tmp:
@@ -24,6 +26,7 @@ def assess() -> dict:
     candidates = [{"file": c["file"], "line": c["line"], "inputs": boundary_inputs(c["condition"])}
                   for c in static["conditions"]]
     return {"static": static, "coverage": measured["totals"], "gaps": coverage_gaps(measured),
+            "function_coverage": map_functions(inventory(ROOT), measured),
             "boundary_candidates": candidates, "defect_evidence": run_demo(),
             "scope": "trusted fixture only"}
 
