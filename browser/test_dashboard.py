@@ -33,7 +33,6 @@ def test_dashboard(tmp_path, monkeypatch):
                 errors=[]
                 page.on("pageerror",lambda error:errors.append(str(error)))
                 page.goto(url)
-                page.locator("#health").get_by_text("external execution disabled",exact=False).count()
                 page.locator("#health").filter(has_text="external execution disabled").wait_for()
                 page.locator("#summary").filter(has_text="No stored evidence").wait_for()
                 for name,value in (("owner","demo"),("repo","example"),("commit","main")):
@@ -43,6 +42,8 @@ def test_dashboard(tmp_path, monkeypatch):
                 page.locator("#summary").filter(has_text="Integrity checked").wait_for()
                 assert page.locator("#report").text_content().find("not_executed")>=0
                 assert not errors
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.set_viewport_size({"width":1280,"height":800})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             finally: browser.close()
     finally:
