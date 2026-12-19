@@ -178,3 +178,7 @@ Batch 12 passed CI. Added mobile Chromium acceptance with mocked GitHub ingestio
 ## Execution update — batch 14
 
 Batch 13 failed browser installation because ubuntu-latest resolved to unsupported Ubuntu 26.04. Pinned CI to Ubuntu 24.04, preserved Chromium gate, added desktop overflow check and responsive layout hardening. Static PR report smoke runs on push too. Pinned fixture base image to digest observed in successful batch 13 build. All changes await CI; original acceptance gates remain authoritative.
+
+## Execution update — batch 15
+
+Batch 14 passed CI. Added function-span coverage mapping, nested-function attribution, explicit unknown status and explainable ranking (2 per missing line, 3 per missing branch, 1 per changed file). Integrated into trusted coverage demo. Synthetic mapping tests added; actual uncovered-function measurement and source revision binding remain pending. Latest CI pending.
