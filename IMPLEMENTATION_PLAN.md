@@ -174,3 +174,7 @@ Batch 11 passed CI. Static assessment now persists content-addressed evidence an
 ## Execution update — batch 13
 
 Batch 12 passed CI. Added mobile Chromium acceptance with mocked GitHub ingestion and real local API; static PR report artifact on existing unprivileged pull_request CI. No PR comments or external execution service. Latest CI pending.
+
+## Execution update — batch 14
+
+Batch 13 failed browser installation because ubuntu-latest resolved to unsupported Ubuntu 26.04. Pinned CI to Ubuntu 24.04, preserved Chromium gate, added desktop overflow check and responsive layout hardening. Static PR report smoke runs on push too. Pinned fixture base image to digest observed in successful batch 13 build. All changes await CI; original acceptance gates remain authoritative.
