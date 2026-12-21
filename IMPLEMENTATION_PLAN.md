@@ -182,3 +182,7 @@ Batch 13 failed browser installation because ubuntu-latest resolved to unsupport
 ## Execution update — batch 15
 
 Batch 14 passed CI. Added function-span coverage mapping, nested-function attribution, explicit unknown status and explainable ranking (2 per missing line, 3 per missing branch, 1 per changed file). Integrated into trusted coverage demo. Synthetic mapping tests added; actual uncovered-function measurement and source revision binding remain pending. Latest CI pending.
+
+## Execution update — batch 16
+
+Batch 15 passed CI. Added trusted uncovered-function fixture, repeated real coverage measurements, source/test SHA-256 binding, mismatch rejection and CI evidence export. M2 acceptance pending new CI and evidence inspection. Binding applies to bundled fixture only, not arbitrary imported coverage reports.
