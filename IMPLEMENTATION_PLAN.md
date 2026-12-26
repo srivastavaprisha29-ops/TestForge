@@ -186,3 +186,9 @@ Batch 14 passed CI. Added function-span coverage mapping, nested-function attrib
 ## Execution update — batch 16
 
 Batch 15 passed CI. Added trusted uncovered-function fixture, repeated real coverage measurements, source/test SHA-256 binding, mismatch rejection and CI evidence export. M2 acceptance pending new CI and evidence inspection. Binding applies to bundled fixture only, not arbitrary imported coverage reports.
+
+## Execution update — batch 17
+
+Batch 16 CI run [50710735068](https://github.com/srivastavaprisha29-ops/TestForge/actions/runs/50710735068) passed. Downloaded artifact 17399554471, verified archive SHA-256 against GitHub metadata, and inspected the measured report: divide had three missed lines (6–8), two missed branches (6→7, 6→8), score 12; add had zero missing lines and score 0. M2's trusted-fixture acceptance gate passed; arbitrary coverage import and changed-revision integration remain outside this evidence.
+
+Added content-addressed export for reproducible trusted coverage; navigable candidate-import graph with incoming/outgoing nodes, function and test drilldown, measured module/function coverage, missing branches/lines, score rationale and matching boundary proposals (oracle still required). Static assessments keep coverage unknown. Browser test exercises nonempty graph navigation and switches between measured and static reports. M7 remains partial (full architecture graph, trace/reproduction UI, planned React/TypeScript frontend and live acceptance pending). New CI pending.

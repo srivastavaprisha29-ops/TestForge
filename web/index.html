@@ -1,13 +1,91 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TestForge</title><style>
 :root{color-scheme:dark;font-family:system-ui;background:#10111a;color:#e9e9f5}body{overflow-wrap:anywhere;max-width:1050px;margin:auto;padding:32px}header{border-bottom:1px solid #353548;padding-bottom:20px}h1{font-size:42px;margin:0;letter-spacing:-2px}h2{font-size:18px}p{color:#b5b5cb}section{background:#191b29;border:1px solid #353548;border-radius:14px;padding:20px;margin:18px 0}input,button,select{font:inherit;background:#282840;color:white;border:1px solid #555579;border-radius:8px;padding:10px;max-width:100%}button{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px} .accent{color:#b4a1ff} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}form label{display:grid;gap:4px;min-width:0}input{box-sizing:border-box;width:100%}#assessment-id{overflow-wrap:anywhere}li{margin:8px 0;overflow-wrap:anywhere}button:focus-visible,select:focus-visible{outline:2px solid #b4a1ff}
+.graph[hidden]{display:none}.graph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin-top:16px}.graph-col{background:#131520;border:1px solid #393b50;border-radius:10px;padding:12px;min-width:0}.graph-col h3{font-size:13px;color:#b5b5cb;margin:0 0 12px}.graph-col button{display:block;width:100%;margin:6px 0;text-align:left;overflow-wrap:anywhere}.graph-center{border:2px solid #b4a1ff}.graph-module{font-weight:700;color:#e9e9f5}.graph-col p{font-size:13px;margin:8px 0}.graph-detail{border-top:1px solid #353548;margin-top:16px;padding-top:12px}.function-card{background:#131520;border:1px solid #353548;border-radius:10px;padding:12px;margin:8px 0}.function-card h3{font-size:15px;margin:0 0 6px}.function-card p{margin:5px 0;font-size:14px}.gap{color:#ffca85}.covered{color:#a4dfb1}.unknown{color:#b5b5cb}#module-picker{width:100%;box-sizing:border-box}details summary{cursor:pointer}
+@media(max-width:680px){.graph{grid-template-columns:1fr}.graph-center{grid-row:1}}
 @media(max-width:480px){body{padding:12px}section{padding:12px}form label{width:100%}pre{max-width:100%}}
-</style></head><body><header><h1>Test<span class="accent">Forge</span></h1><p>Independent software verification · local trusted-fixture prototype</p><p id="health" role="status">Connecting…</p></header><main><section><h2>Analyze public GitHub repository</h2><form id="github"><label>Owner <input name="owner" required maxlength="100"></label> <label>Repository <input name="repo" required maxlength="100"></label> <label>Branch or commit <input name="commit" required maxlength="100"></label> <button>Analyze</button></form><p id="github-status" role="status"></p><div id="assessment-summary" class="grid"></div><p id="assessment-id"></p><h2>Candidate dependency edges</h2><ul id="edges"></ul><h2>Suggested boundary tests (oracle required)</h2><ul id="proposals"></ul></section><div class="grid"><section><h2>Source inventory</h2><ul id="symbols"></ul></section><section><h2>Dependency references</h2><ul id="modules"></ul></section></div><section><h2>Evidence explorer</h2><label for="reports">Stored report</label> <select id="reports"></select> <button id="refresh">Refresh</button><p id="summary" role="status"></p><pre id="report"></pre></section></main><script>
+</style></head><body><header><h1>Test<span class="accent">Forge</span></h1><p>Independent software verification · local trusted-fixture prototype</p><p id="health" role="status">Connecting…</p></header><main><section><h2>Analyze public GitHub repository</h2><form id="github"><label>Owner <input name="owner" required maxlength="100"></label> <label>Repository <input name="repo" required maxlength="100"></label> <label>Branch or commit <input name="commit" required maxlength="100"></label> <button>Analyze</button></form><p id="github-status" role="status"></p><div id="assessment-summary" class="grid"></div><p id="assessment-id"></p><h2>Candidate dependency edges</h2><ul id="edges"></ul><h2>Suggested boundary tests (oracle required)</h2><ul id="proposals"></ul></section><section aria-labelledby="graph-title"><h2 id="graph-title">Dependency graph and coverage</h2>
+<p id="graph-scope" role="status">Loading…</p>
+<label for="module-picker">Inspect module</label><select id="module-picker"></select>
+<div class="graph" id="graph" hidden>
+<div class="graph-col"><h3>Incoming references →</h3><div id="incoming"></div></div>
+<div class="graph-col graph-center"><h3>Selected module</h3><div id="graph-focus" class="graph-module"></div><p id="graph-coverage"></p></div>
+<div class="graph-col"><h3>→ Outgoing references</h3><div id="outgoing"></div></div>
+</div>
+<div class="graph-detail" id="graph-detail"></div><p id="graph-guide"></p></section>
+<div class="grid"><section><h2>Source inventory</h2><ul id="symbols"></ul></section><section><h2>Dependency references</h2><ul id="modules"></ul></section></div><section><h2>Evidence explorer</h2><label for="reports">Stored report</label> <select id="reports"></select> <button id="refresh">Refresh</button><p id="summary" role="status"></p><button id="inspect-evidence" hidden>Inspect report in dependency graph</button> <details><summary>Raw evidence JSON</summary><pre id="report"></pre></details></section></main><script>
 const el=id=>document.getElementById(id);
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error('Request failed: '+r.status);return r.json()}
 function list(id,values){el(id).replaceChildren(...values.map(v=>{const li=document.createElement('li');li.textContent=v;return li}))}
-async function report(){el('report').textContent='';el('summary').textContent='';if(!el('reports').value)return;try{const data=await get('/api/evidence/'+encodeURIComponent(el('reports').value));el('summary').textContent='Integrity checked · '+(data.scope||'Stored evidence');el('report').textContent=JSON.stringify(data,null,2)}catch(e){el('summary').textContent=e.message}}
-async function refresh(selected){try{const data=await get('/api/evidence');el('reports').replaceChildren(...data.reports.map(id=>{const o=document.createElement('option');o.value=id;o.textContent=id;return o}));if(!data.reports.length){el('summary').textContent='No stored evidence. Run the benchmark export command.';el('report').textContent=''}else {if(typeof selected==='string')el('reports').value=selected;await report()}}catch(e){el('summary').textContent=e.message}}
-el('github').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;el('github-status').textContent='Analyzing…';el('assessment-summary').replaceChildren();el('assessment-id').textContent='';for(const id of ['symbols','modules','edges','proposals'])list(id,[]);try{const r=await fetch('/api/github',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Invalid request');list('symbols',d.inventory.symbols.map(s=>s.file+':'+s.line+' · '+s.name));list('modules',d.analysis.modules.map(m=>m.file+' → '+(m.imports.join(', ')||'no imports')));list('edges',d.risk.edges.map(x=>x.source+' → '+x.target));list('proposals',d.risk.proposals.map(x=>x.file+':'+x.line+' · '+x.condition+' · inputs '+x.inputs.join(', ')));el('github-status').textContent=d.repository+' @ '+d.commit+' · static analysis only · '+d.inventory.errors.length+' parse errors';el('assessment-summary').replaceChildren(...Object.entries(d.summary).map(([k,v])=>{const p=document.createElement('p');p.textContent=k.replaceAll('_',' ')+': '+v;return p}));el('assessment-id').textContent='Saved evidence: '+d.evidence_id+' · Not executed';await refresh(d.evidence_id)}catch(err){el('github-status').textContent=err.message}finally{button.disabled=false}});
+let currentGraph=null,loadedEvidence=null,reportRequest=0;
+function element(tag,value,className){const node=document.createElement(tag);node.textContent=value;if(className)node.className=className;return node}
+function showGraph(data,scope){
+  currentGraph=data;
+  const modules=data.analysis.modules;
+  const measured=data.kind==='trusted_fixture_coverage' && data.verification_status==='coverage_only';
+  el('graph-scope').textContent=scope+' · '+(measured?'Measured coverage of bundled source revision only':'Coverage unknown — no measurements attached')+' · Candidate import relationships, not runtime calls';
+  el('module-picker').replaceChildren(...modules.map(m=>{const option=element('option',m.file);option.value=m.file;return option}));
+  const top=measured&&(data.functions||[]).find(f=>f.status==='measured'&&f.score>0);
+  if(top&&modules.some(m=>m.file===top.file))el('module-picker').value=top.file;
+  el('module-picker').disabled=!modules.length;
+  el('graph').hidden=!modules.length;
+  el('graph-guide').textContent=measured?'Reproduce from a trusted checkout: python -m testforge.coverage_evidence --evidence-dir evidence. Coverage is not correctness.':'Coverage percentages are never inferred from import relationships or static test discovery.';
+  renderModule();
+}
+function renderModule(){
+  const data=currentGraph;
+  if(!data)return;
+  const file=el('module-picker').value,detail=el('graph-detail');
+  detail.replaceChildren();
+  if(!file){detail.append(element('p','No parsed modules found.'));return}
+  const measured=data.kind==='trusted_fixture_coverage'&&data.verification_status==='coverage_only';
+  const edges=(data.risk?.edges||[]).filter(e=>e.kind==='syntactic_candidate');
+  for(const [id,paths] of [['incoming',edges.filter(e=>e.target===file).map(e=>e.source)],['outgoing',edges.filter(e=>e.source===file).map(e=>e.target)]]){
+    const target=el(id);
+    target.replaceChildren();
+    const unique=[...new Set(paths)].filter(path=>data.analysis.modules.some(m=>m.file===path));
+    for(const path of unique){const button=element('button',path);button.type='button';button.addEventListener('click',()=>{el('module-picker').value=path;renderModule();el('module-picker').focus()});target.append(button)}
+    if(!unique.length)target.append(element('p','No candidate references'));
+  }
+  el('graph-focus').textContent=file;
+  const summary=measured&&data.coverage?.[file]?.summary;
+  el('graph-coverage').textContent=summary?'Measured lines: '+summary.covered_lines+' / '+summary.num_statements+' · branches: '+summary.covered_branches+' / '+summary.num_branches:'Coverage unknown';
+  const symbols=data.inventory.symbols.filter(s=>s.file===file);
+  const rows=measured?(data.functions||[]).filter(f=>f.file===file):[];
+  const rank=new Map(rows.map((r,i)=>[r.line,i]));
+  symbols.sort((a,b)=>(rank.get(a.line)??Infinity)-(rank.get(b.line)??Infinity)||a.line-b.line);
+  detail.append(element('h3','Functions, classes and tests'));
+  if(!symbols.length)detail.append(element('p','No discovered symbols.'));
+  for(const symbol of symbols){
+    const card=element('article','','function-card');
+    const row=rows.find(f=>f.line===symbol.line&&f.name===symbol.name);
+    card.append(element('h3',symbol.name+' · line '+symbol.line+(symbol.test?' · discovered test':'')));
+    if(row?.status==='measured'){
+      const missing=row.missing_lines.length||row.missing_branches.length;
+      card.append(element('p','AST-span coverage: '+Math.round(row.line_coverage*100)+'% · gap score '+row.score,missing?'gap':'covered'));
+      card.append(element('p','Missing lines: '+(row.missing_lines.join(', ')||'none')));
+      card.append(element('p','Missing branches: '+(row.missing_branches.map(b=>b.join(' → ')).join(', ')||'none')));
+      card.append(element('p','Ranking: 2 × '+row.reasons.missing_lines+' missing lines + 3 × '+row.reasons.missing_branches+' missing branches + '+row.reasons.changed_file+' changed file = '+row.score));
+    }else card.append(element('p','Coverage unknown','unknown'));
+    for(const proposal of (data.risk?.proposals||[]).filter(p=>p.file===file&&p.line>=symbol.line&&p.line<=symbol.end)){
+      const targets=row?.missing_branches?.some(b=>b[0]===proposal.line);
+      card.append(element('p',(targets?'Measured branch gap · ':'Static suggestion · ')+proposal.condition+'; candidate inputs '+proposal.inputs.join(', ')+' · independent oracle required',targets?'gap':'unknown'));
+    }
+    detail.append(card);
+  }
+}
+el('module-picker').addEventListener('change',renderModule);
+el('inspect-evidence').addEventListener('click',()=>{if(!loadedEvidence)return;showGraph(loadedEvidence,'Stored evidence '+el('reports').value);el('module-picker').focus()});
+async function report(){
+  const request=++reportRequest;
+  loadedEvidence=null;el('inspect-evidence').hidden=true;el('report').textContent='';el('summary').textContent='';
+  if(!el('reports').value)return;
+  try{const data=await get('/api/evidence/'+encodeURIComponent(el('reports').value));if(request!==reportRequest)return;
+    loadedEvidence=data;el('inspect-evidence').hidden=!(data.analysis?.modules&&data.inventory?.symbols&&data.risk);
+    el('summary').textContent='Integrity checked · '+(data.scope||'Stored evidence');el('report').textContent=JSON.stringify(data,null,2);
+  }catch(e){if(request===reportRequest)el('summary').textContent=e.message}
+}
+async function refresh(selected){try{const data=await get('/api/evidence');el('reports').replaceChildren(...data.reports.map(id=>{const o=document.createElement('option');o.value=id;o.textContent=id;return o}));if(!data.reports.length){++reportRequest;loadedEvidence=null;el('inspect-evidence').hidden=true;el('summary').textContent='No stored evidence. Run the benchmark or coverage export command.';el('report').textContent=''}else {if(typeof selected==='string')el('reports').value=selected;await report()}}catch(e){el('summary').textContent=e.message}}
+el('github').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;el('github-status').textContent='Analyzing…';el('assessment-summary').replaceChildren();el('assessment-id').textContent='';for(const id of ['symbols','modules','edges','proposals'])list(id,[]);try{const r=await fetch('/api/github',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Invalid request');list('symbols',d.inventory.symbols.map(s=>s.file+':'+s.line+' · '+s.name));list('modules',d.analysis.modules.map(m=>m.file+' → '+(m.imports.join(', ')||'no imports')));list('edges',d.risk.edges.map(x=>x.source+' → '+x.target));list('proposals',d.risk.proposals.map(x=>x.file+':'+x.line+' · '+x.condition+' · inputs '+x.inputs.join(', ')));el('github-status').textContent=d.repository+' @ '+d.commit+' · static analysis only · '+d.inventory.errors.length+' parse errors';el('assessment-summary').replaceChildren(...Object.entries(d.summary).map(([k,v])=>{const p=document.createElement('p');p.textContent=k.replaceAll('_',' ')+': '+v;return p}));el('assessment-id').textContent='Saved evidence: '+d.evidence_id+' · Not executed';showGraph(d,d.repository+' @ '+d.commit);await refresh(d.evidence_id)}catch(err){el('github-status').textContent=err.message}finally{button.disabled=false}});
 el('refresh').addEventListener('click',refresh);el('reports').addEventListener('change',report);
-(async()=>{try{const h=await get('/api/health');el('health').textContent=h.scope+' · external execution disabled';const d=await get('/api/inventory');list('symbols',d.inventory.symbols.map(s=>s.file+':'+s.line+' · '+s.name));list('modules',d.analysis.modules.map(m=>m.file+' → '+(m.imports.join(', ')||'no imports')))}catch(e){el('health').textContent=e.message}await refresh()})();
+(async()=>{try{const h=await get('/api/health');el('health').textContent=h.scope+' · external execution disabled';const d=await get('/api/inventory');list('symbols',d.inventory.symbols.map(s=>s.file+':'+s.line+' · '+s.name));list('modules',d.analysis.modules.map(m=>m.file+' → '+(m.imports.join(', ')||'no imports')));if(!currentGraph)showGraph(d,'Bundled boundary fixture')}catch(e){el('health').textContent=e.message}await refresh()})();
 </script></body></html>

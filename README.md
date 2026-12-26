@@ -4,7 +4,7 @@
 
 TestForge connects to a GitHub repository, maps code and test coverage, identifies risky or insufficiently tested behavior, proposes targeted tests, executes them in an isolated environment, and produces reproducible evidence of findings.
 
-> **Project status:** Initial trusted-fixture prototype. Static inventory and defect reproduction passed CI; coverage and boundary analysis passed CI; differential and mutation verification added, pending CI. External execution is disabled.
+> **Project status:** Local trusted-fixture prototype. Static inventory, defect reproduction, coverage, differential/mutation verification and mocked dashboard assessment passed CI. Repeated measured gap evidence passed CI. External execution remains disabled.
 
 ## Why TestForge?
 
@@ -67,4 +67,4 @@ See [verification instructions](docs/VERIFICATION.md).
 
 ## Local dashboard
 
-See [local application instructions](docs/LOCAL_APP.md). Batch 04 benchmark passed CI; local API and dashboard added, pending CI.
+See [local application instructions](docs/LOCAL_APP.md). The local dashboard supports navigating candidate import relationships, inspecting functions/tests, and reopening trusted coverage evidence. For public repositories, analysis is static and coverage remains unknown.

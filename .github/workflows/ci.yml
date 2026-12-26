@@ -48,7 +48,7 @@ jobs:
           name: pr-static-assessment
           path: pr-assessment.json
 
-      - run: python -m testforge.coverage_evidence > coverage-evidence.json
+      - run: python -m testforge.coverage_evidence --evidence-dir evidence > coverage-evidence.json
       - uses: actions/upload-artifact@v4
         with:
           name: measured-coverage-evidence

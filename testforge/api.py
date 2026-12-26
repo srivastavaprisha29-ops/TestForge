@@ -14,6 +14,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from testforge.analysis import analyze
 from testforge.inventory import inventory
+from testforge.risk import assess_risk
 from testforge.evidence import load
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +27,8 @@ def create_app(evidence_dir: Path | None = None) -> FastAPI:
     @app.get("/api/inventory")
     def inspect_fixture():
         root = ROOT / "fixtures" / "boundary"
-        return {"inventory":inventory(root),"analysis":analyze(root)}
+        analysis = analyze(root)
+        return {"inventory":inventory(root),"analysis":analysis,"risk":assess_risk(analysis)}
     @app.post("/api/github")
     def github(request: GitHubRequest):
         try:
